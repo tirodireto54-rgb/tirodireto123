@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Control</title>
+<style>
+body {
+  background:#080808;
+  color:#00ff66;
+  font-family:monospace;
+  text-align:center;
+  padding:40px 20px;
+}
+.box {
+  max-width:500px;
+  margin:auto;
+  border:1px solid #00ff66;
+  padding:25px;
+  border-radius:10px;
+}
+h1 { font-size:24px; }
+#barra {
+  width:100%;
+  height:20px;
+  border:1px solid #00ff66;
+  margin-top:25px;
+}
+#progresso {
+  width:0%;
+  height:100%;
+  background:#00ff66;
+}
+.aviso {
+  color:#ffcc00;
+  margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h1>⚡ LINK CONTROL</h1>
+<p id="status">Conectando ao sistema...</p>
+
+<div id="barra">
+  <div id="progresso"></div>
+</div>
+
+<p id="porcentagem">0%</p>
+
+<p class="aviso">⚠️ SIMULAÇÃO DE BRINCADEIRA</p>
+</div>
+
+<script>
+let p = 0;
+
+let intervalo = setInterval(() => {
+  p += 5;
+
+  document.getElementById("progresso").style.width = p + "%";
+  document.getElementById("porcentagem").innerText = p + "%";
+
+  if (p < 35)
+    document.getElementById("status").innerText =
+    "🔎 Analisando conexão...";
+
+  else if (p < 70)
+    document.getElementById("status").innerText =
+    "📡 Verificando sistema...";
+
+  else if (p < 100)
+    document.getElementById("status").innerText =
+    "🔐 Finalizando operação...";
+
+  else {
+    clearInterval(intervalo);
+    document.getElementById("status").innerText =
+    "🚫 LINK MARCADO COMO INDISPONÍVEL!";
+  }
+}, 150);
+</script>
+</body>
+</html>
